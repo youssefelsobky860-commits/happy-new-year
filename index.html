@@ -1,0 +1,1635 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>هدية ليلة رأس السنة 2027 ✨❤️</title>
+    
+    <!-- الخطوط العربية (Cairo & Amiri) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- مكتبة Canvas Confetti للألعاب النارية -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    
+    <!-- FontAwesome للأيقونات -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        cairo: ['Cairo', 'sans-serif'],
+                        amiri: ['Amiri', 'serif'],
+                    },
+                    colors: {
+                        night: '#060311',
+                        navyDeep: '#0d0821',
+                        burgundy: '#380b24',
+                        velvet: '#1c0c2e',
+                        roseGold: '#f4c49c',
+                        gold: '#f5d061',
+                        blush: '#ff477e',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #060311;
+            color: #ffffff;
+            font-family: 'Cairo', sans-serif;
+            overflow-x: hidden;
+        }
+        #starfield {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+        .glass-card {
+            background: rgba(28, 12, 46, 0.55);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+        }
+        .text-rosegold-gradient {
+            background: linear-gradient(135deg, #f4c49c 0%, #f5d061 50%, #ff477e 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .polaroid-frame {
+            background: #fdfbf7;
+            padding: 12px 12px 16px 12px;
+            border-radius: 16px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+            transition: transform 0.35s ease, box-shadow 0.35s ease;
+        }
+        .polaroid-frame:hover {
+            transform: translateY(-6px) rotate(-1deg);
+            box-shadow: 0 22px 45px rgba(255, 71, 126, 0.25);
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-8px); }
+        }
+        .animate-float {
+            animation: float 4s ease-in-out infinite;
+        }
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            25% { transform: scale(1.12); }
+            50% { transform: scale(1); }
+            75% { transform: scale(1.08); }
+        }
+        .animate-heartbeat {
+            animation: heartbeat 1.8s ease-in-out infinite;
+        }
+        .envelope-flap {
+            transform-origin: top;
+            transition: transform 0.6s ease;
+        }
+        .envelope-open .envelope-flap {
+            transform: rotateX(180deg);
+        }
+        .typewriter-cursor::after {
+            content: '|';
+            animation: blink 0.8s infinite;
+            color: #f4c49c;
+        }
+        @keyframes blink {
+            0%, 50% { opacity: 1; }
+            51%, 100% { opacity: 0; }
+        }
+    </style>
+
+    <!-- =====================================================================
+         إعدادات الموقع القابلة للتعديل السريع (CONFIG)
+         ===================================================================== -->
+    <script>
+        const CONFIG = {
+            // 1. الأسماء والدلع
+            herName: "Ya Mokatyy",
+            nickname: "moka",
+            myName: "yasoftk",
+
+            // رابط الأغنية المباشر (MP3) - يشتغل بعد إدخال الباسورد صح
+            songUrl: "https://files.catbox.moe/328fc2.mp3",
+
+            // 2. كلمة السر (اتركها فارغة "" لو عاوز الموقع يفتح من غير باسورد)
+            secretPassword: "2027",
+            passwordHint: "السنة الجديدة اللي هنبدأها سوا 😉 (2027)",
+
+            // 3. تواريخ العلاقة ورأس السنة (بصيغة YYYY-MM-DDTHH:MM:SS)
+            relationshipStart: "2026-09-28T20:58:00",
+            newYearTarget: "2027-01-01T00:00:00",
+
+            // 4. رقم الواتساب بصيغة دولية بدون + (مثال لمصر: 201012345678)
+            whatsappNumber: "201557854202",
+
+            // 5. الجملة الترحيبية تحت العنوان الرئيسي
+            heroSubtitle: "عدت سنة بكل تفاصيلها، وأجمل حاجة حصلتلي فيها هي وجودك جنبي. عملتلك المكان الصغير ده عشان أقولك إنك أحلى بداية لكل سنة جديدة في عمري.",
+
+            // 6. نص الجواب السري
+            secretLetter: `حبيبتي وأغلى إنسانة على قلبي..\n\nوإحنا بنودع سنة وبنستقبل 2027، حبيت أقولك من قلبي شكراً على كل لحظة حلوة عشتها معاكي، على ضحكتك اللي بتهون عليا أي تعب، وعلى وجودك اللي خلى لحياتي طعم ومعنى تاني.\n\nكل سنة وإنتي طيبة، وكل سنة وإنتي معايا وفي قلبي، ويا رب السنة الجديدة تحقق لينا كل اللي بنحلم بيه سوا.\n\nبحبك أوي ❤️`,
+
+            // 7. أسباب حبي ليكي (برطمان الحب)
+            loveReasons: [
+                "بحبك عشان ضحكتك بتخطف قلبي وبتنسيني أي هم في الدنيا.",
+                "بحبك عشان حنيتك وطيبة قلبك اللي مفيش زيها.",
+                "بحبك عشان إنتي صاحبتي قبل ما تكوني حبيبتي.",
+                "بحبك عشان صوتك هو أكتر حاجة بتطمني وتريح بالي.",
+                "بحبك عشان تفاصيلك الصغيرة اللي بتميزك عن أي حد.",
+                "بحبك عشان بتفهميني من غير ما أتكلم.",
+                "بحبك عشان وجودك جنبي بيديني طاقة إيجابية وأمل في بكرة.",
+                "بحبك عشان خفة دمك وهزارنا سوا اللي بيخليني أضحك من قلبي.",
+                "بحبك عشان بتهتمي بيا وبأدق تفاصيلي.",
+                "بحبك عشان إنتي أجمل نعمة ربنا رزقني بيها في حياتي.",
+                "بحبك عشان معاكي بحس إني على طبيعتي من غير أي تصنع.",
+                "بحبك عشان غيرتك اللطيفة اللي بتحسسني بغلاوتي عندك.",
+                "بحبك عشان بتشجعيني دايماً أكون أحسن.",
+                "بحبك عشان كل ذكرى لينا سوا محفورة في قلبي.",
+                "بحبك عشان ببساطة.. ماعرفش أحب غيرك ولا أتخيل حياتي من غيرك ❤️"
+            ],
+
+            // 8. ألبوم الصور والذكريات الافتراضية (تقدر تغير روابط الصور أو تضيف صور من الصفحة)
+            memories: [
+                {
+                    id: "mem_1",
+                    image: "https://files.catbox.moe/l472yq.jpg",
+                    title: "أول بداية لينا✨(28/9/2026)",
+                    date: "أحلى صدفة",
+                    story: "اول يوم اتكلمنا فيه واتغيرت فيه حياتي للأحلى، ومن ساعتها وإنتي مالكة قلبي."
+                },
+                {
+                    id: "mem_4",
+                    image: "https://files.catbox.moe/xc6f18.jpg",
+                    title: "لما كنا صحاب كنت بحب منك الكلام دا",
+                    date: "بحب كلامك دا اويي",
+                    story: "مكنتش بقولك لاني كنت خايف اعترف وانتي مش زي فا اخسرك"
+                },
+                {
+                    id: "mem_6",
+                    image: "https://files.catbox.moe/ox260u.jpg",
+                    title: "الغيرة الصحاب😂",
+                    date: "بحب غيرتك عليا اويي",
+                    story: "كنت بحسك صحبتي بس بتغيري عليا ولا اكنك مراتيي😂😂"
+                },
+                {
+                    id: "mem_7",
+                    image: "https://files.catbox.moe/qyvdyo.jpg",
+                    title: "اول مره رنيتي عليا",
+                    date: "كنتي بتستهبلي اويي",
+                    story: "كنت عاوز نتكلم فون اصلا بس كنت مكسوف اطلب لحد ما استغليت الفرصة دي😂😂"
+                },
+                {
+                    id: "mem_11",
+                    image: "https://files.catbox.moe/tdj6nq.jpg",
+                    title: "كان محتوي الشات عن انته صاحب انته😂😂",
+                    date: "صحاببب موووت ها",
+                    story: "ولله كنت هجي في مره واقولك بحبك يصحبتي من كتر رخمتكك😂😂😂❤️"
+                },
+                {
+                    id: "mem_8",
+                    image: "https://files.catbox.moe/bt8jwd.jpg",
+                    title: "كنتي بتقوليلي انك بتحبي اسمي🌚",
+                    date: "حسك كنتي بتلمحي",
+                    story: "ولله لما بشوف شاتنا واحنا صحاب بقعد اضحكك كتير 😂😂😂"
+                },
+                {
+                    id: "mem_2",
+                    image: "https://files.catbox.moe/7zm3lt.jpg",
+                    title: "لما اعترفتلك اني بحبك😂❤️(8/10/2026)",
+                    date: "ذكرى لا تُنسى",
+                    story: "كنت متردد اعترف علشان كنت خايف تبقي مش زي واخسرك"
+                },
+                {
+                    id: "mem_3",
+                    image: "https://files.catbox.moe/2q6zw5.jpg",
+                    title: "اول مره قولتليلي انك بتحبيني😍❤️(8/10/2026)",
+                    date: "ذكرى لا تُنسى",
+                    story: "طلعتي عين امي علشان تقوليهاليي"
+                },
+                {
+                    id: "mem_5",
+                    image: "https://files.catbox.moe/4pupbu.jpg",
+                    title: "معاكسات😂😂",
+                    date: "قليلة الادبب",
+                    story: "في حد يعاكسس جوزه ي قليلة الادب منكررش اني كنت مبسوط اووي سعتها بصراحه😂😂😂😂❤️"
+                },
+                {
+                    id: "mem_9",
+                    image: "https://files.catbox.moe/4ow3z4.jpg",
+                    title: "لما بتقوليلي يبابا🥹",
+                    date: "بحب اسمع منك الكلمه دي اويي",
+                    story: "اول مره قولتلي الكلمه دي حسيت شعور اول مره احسه حسيت انك فعلا بقيتي بينتي❤️"
+                },
+                {
+                    id: "mem_10",
+                    image: "https://files.catbox.moe/0j8pqg.jpg",
+                    title: "بحب الماسدجات بتاعتك دي اووي",
+                    date: "بحب رسايلك اللي زي دي",
+                    story: "بحبك لما بقوليلي كل الكلام الحلو اللي بتبقى حسه بيه نحيتي اووي🥹❤️❤️"
+                },
+                {
+                    id: "mem_12",
+                    image: "https://files.catbox.moe/tujuep.jpg",
+                    title: "بحبك اوييي",
+                    date: "نن العين",
+                    story: "بحبك اوووي يكل ما ليا وزي ما بقولك انا بهرب من الدنيا كلها واجي لحضنك انتي❤️❤️"
+                },
+                {
+                    id: "mem_13",
+                    image: "https://files.catbox.moe/cyh1hb.jpg",
+                    title: "بحب اهتمامك بيا اويي",
+                    date: "اكتر حد مهتم بيا",
+                    story: "اليوم دا نسيت خالص انه يوم مميز بسبب الكلية بس لما شوفت رسالتك دي اتبسط اووي🥹❤️❤️❤️"
+                },
+                {
+                    id: "mem_14",
+                    image: "https://files.catbox.moe/5hzenb.jpg",
+                    title: "ايدك وهي متعلقه في ايدي",
+                    date: "بحب صورنا اوويي",
+                    story: "بقيت اللي بتمناه في الدنيا دي اننا عمرنا ما نعبد عن بعض"
+                },
+                {
+                    id: "mem_15",
+                    image: "https://files.catbox.moe/lvbv8k.jpg",
+                    title: "بعشق الصورة دي",
+                    date: "اكتر صورة بحبها",
+                    story: "لما بفتحها كدا بحس قد اي احنا متمسكين ببعض مهما اي حصل وهيحصل ايدينا مش هتسيب بعضها🥹❤️❤️❤️❤️"
+                }
+            ],
+
+            // 9. أسئلة لعبة "مين فينا؟ / اختبارنا الصغير" (35 سؤالاً بالعامية المصرية)
+            quizQuestions: [
+                {
+                    question: "1. مين فينا بيحب التاني أكتر؟ 😉",
+                    options: [
+                        { text: "أنا طبعاً مفيش كلام!", reply: "ماشي هعديها المرة دي عشان بحبك بس، بس الحقيقة إني بحبك أكتر بكتير ❤️" },
+                        { text: "إنت بتحبني أكتر", reply: "أيوه كده شاطرة، ده اعتراف رسمي إن حبي ليكي مالوش حدود 🥰" },
+                        { text: "إحنا الاتنين بنحب بعض بنفس الجنون", reply: "أحلى إجابة في الدنيا، حبنا إحنا الاتنين مالوش زي ❤️✨" }
+                    ]
+                },
+                {
+                    question: "2. مين فينا بيتأخر لما نتفق على ميعاد خروجة؟ ⏰😂",
+                    options: [
+                        { text: "أنا.. بس عشان أجهز وأبقى قمر", reply: "حقك يا ست البنات، القمر لازم ياخد وقته عشان يطلع بأحلى طلة 😍" },
+                        { text: "إنت اللي بتتأخر!", reply: "ظلم والله! ده أنا ببقى واقف مستنيكي قبل الميعاد بنص ساعة 😂" },
+                        { text: "إحنا الاتنين بنتأخر سوا", reply: "الاتنين على نفس الموجة، المهم في الآخر إننا بنخرج وننبسط 😂❤️" }
+                    ]
+                },
+                {
+                    question: "3. مين فينا بيصالح التاني الأول لما نزعل؟ 🥺",
+                    options: [
+                        { text: "أنا قلبي طيب وبصالحك", reply: "تسلملي طيبة قلبك اللي بتخليني أعشقك أكتر كل يوم ❤️" },
+                        { text: "إنت ما بتقدرش على زعلي", reply: "فعلاً، ثانية واحدة وإنتي زعلانة بتتعب قلبي، ماقدرش أسيبك زعلانة أبداً 💕" },
+                        { text: "إحنا الاتنين بنصالح بعض بسرعة", reply: "عشان زعلنا مايهونش على بعض أبداً مهما حصل 🥰" }
+                    ]
+                },
+                {
+                    question: "4. مين فينا بيغير على التاني أكتر؟ 🔥👀",
+                    options: [
+                        { text: "أنا بغير بجنون!", reply: "وأنا بعشق غيرتك عليا اللي بتحسسني إني ملكك لوحدك ❤️" },
+                        { text: "إنت بتغير من الهوا الطاير", reply: "طبعاً! ما أقدرش أشوف حد يبص لأغلى جوهرة في حياتي 😉" },
+                        { text: "إحنا الاتنين بنغير على بعض بجنون", reply: "غيرة من كتر الحب، وده دليل إننا لبعض وبس 🔥❤️" }
+                    ]
+                },
+                {
+                    question: "6. مين فينا بيرد على الرسايل أسرع؟ 📱⚡",
+                    options: [
+                        { text: "أنا في ثانية بكون رادة", reply: "أحلى إشعار بيوصلي في يومي هو رسالتك أصلاً 💬❤️" },
+                        { text: "إنت اللي بترد في نفس اللحظة", reply: "عشان مفيش حاجة في الدنيا أهم من كلامك معايا 🥰" },
+                        { text: "إحنا الاتنين بنرد في نفس الثانية", reply: "أسرع اتنين في الدنيا أول ما الشات ينور ⚡💕" }
+                    ]
+                },
+                {
+                    question: "7. مين فينا بيضحك التاني حتى وهو متعصب؟ 😂❤️",
+                    options: [
+                        { text: "أنا بهزاري وخفة دمي", reply: "ضحكتك لوحدها كفيلة تمسح أي عصبية أو تعب في ثانية ✨" },
+                        { text: "إنت بتعرف تفرفشني على طول", reply: "أهم مهمة عندي في الحياة إني أشوف ضحكتك الحلوة دايماً 😊" },
+                        { text: "إحنا الاتنين بنفرفش بعض في ثانية", reply: "أحلى حاجة إننا بنعرف نرجع الضحكة لبعض مهما كنا مضغوطين 😂❤️" }
+                    ]
+                },
+                {
+                    question: "8. مين فينا رومانسي وبيحب المفاجآت أكتر؟ 🎁🌹",
+                    options: [
+                        { text: "أنا بحب التفاصيل الرومانسية", reply: "وإنتي تستاهلي الدنيا كلها تتقدملك هدية كل يوم مش في رأس السنة بس 💐" },
+                        { text: "إنت دايماً بتفاجئني بحاجات حلوة", reply: "فرحة عينيكي وقت المفاجأة بالدنيا وما فيها عندي ❤️" },
+                        { text: "إحنا الاتنين رومانسيين وبنحب المفاجآت", reply: "عشان كده كل يوم معانا فيه لمسة حلوة ومختلفة 🌹✨" }
+                    ]
+                },
+                {
+                    question: "9. مين فينا بياخد صور وسيلفي أكتر لما نخرج؟ 📸✨",
+                    options: [
+                        { text: "أنا عشان أوثق كل لحظة", reply: "وأحلى صور في موبايلي هي اللي إنتي منوراها يا قمر 😍" },
+                        { text: "إنت اللي بتقعد تصور", reply: "ما هو القمر لما يظهر لازم يتصور ألف صورة 📸❤️" },
+                        { text: "إحنا الاتنين بنملى الموبايل صور", reply: "كل خروجة ليها ألبوم كامل من كتر حبنا في الذكريات 😍📸" }
+                    ]
+                },
+                {
+                    question: "10. مين فينا بيسهر أكتر بالليل؟ 🌙🦉",
+                    options: [
+                        { text: "أنا بومة الليل الرسمية", reply: "أحلى سهر في الدنيا لما بيكون معاكي لحد وش الفجر ✨" },
+                        { text: "إنت اللي بتسهر وتنسى النوم", reply: "السهر معاكي بيخليني أنسى الوقت والدنيا كلها 💕" },
+                        { text: "إحنا الاتنين سهارى لحد الصبح", reply: "أحلى سهر في الدنيا لما بنفضل نحكي سوا تحت النجوم 🌙❤️" }
+                    ]
+                },
+                {
+                    question: "11. مين فينا بيحن للتاني ويوحشه أسرع؟ 🥺💭",
+                    options: [
+                        { text: "أنا بوحشك حتى وإحنا سوا", reply: "وأنا أول ما بنقفل المكالمة بكون وحشتيني من تاني ثانية ❤️" },
+                        { text: "إنت اللي بتقولي وحشتيني كل شوية", reply: "غصب عني، قلبي متعلق بيكي لدرجة ما تتوصفش 🥰" },
+                        { text: "إحنا الاتنين بنوحش بعض في ثانية", reply: "المسافة ولا الوقت بيقللوا شوقنا لبعض أبداً 💭❤️" }
+                    ]
+                },
+                {
+                    question: "12. مين فينا بيختار الأغاني لما نكون مع بعض ؟🎶",
+                    options: [
+                        { text: "أنا الـ DJ الرسمي للخروجة", reply: "وذوقك في الأغاني بيخلي المشوار كأنه مشهد من فيلم رومانسي 🎵❤️" },
+                        { text: "إنت اللي بتشغل أغانينا", reply: "كل أغنية حلوة بسمعها بفتكرك فيها علطول 💕" },
+                        { text: "إحنا الاتنين ذوقنا في الأغاني واحد", reply: "بلاي ليست كاملة بتفكرنا ببعض في كل نوتة 🎶✨" }
+                    ]
+                },
+                {
+                    question: "13. مين فينا عنيد أكتر وقت النقاش؟ 😤😂",
+                    options: [
+                        { text: "أنا ودماغي ناشفة شوية", reply: "أحلى عناد في الدنيا، وبردو في الآخر بنضحك وبنتصالح 😉❤️" },
+                        { text: "إنت اللي بتتمسك برأيك", reply: "بس قدام عيونك الحلوة بنسى أي عناد وبسمع كلامك فوراً 😍" },
+                        { text: "إحنا الاتنين دماغنا ناشفة سوا", reply: "عناد حبايب وفي الآخر بنضحك ونقول لبعض حقك عليا 😂❤️" }
+                    ]
+                },
+                {
+                    question: "14. مين فينا بيفتكر التواريخ والتفاصيل الصغيرة أكتر؟ 📅💡",
+                    options: [
+                        { text: "أنا بفتكر كل تفصيلة", reply: "ذاكرتك القوية دي هي اللي مخليانا محتفظين بكل ذكرياتنا الحلوة ✨" },
+                        { text: "إنت اللي بتفكرني دايماً", reply: "لإن أي يوم يخصك أو يجمعنا مستحيل يتنسي من قلبي ❤️" },
+                        { text: "إحنا الاتنين حافظين كل التفاصيل", reply: "مفيش تاريخ أو كلمة حلوة بينا بتقع من ذاكرتنا 📅💕" }
+                    ]
+                },
+                {
+                    question: "15. مين فينا بيخاف على التاني أكتر لما يتعب أو يبرد؟ 🤒🍵",
+                    options: [
+                        { text: "أنا بقلب أمك في ثانية", reply: "حنيتك واهتمامك بيا هما أكتر حاجة بتطمني في الدنيا 🥰" },
+                        { text: "إنت بتتقلب عليا لو ما خدتش بالي من نفسي", reply: "عشان إنتي روحي وصحتك تهمني أكتر من نفسي ❤️" },
+                        { text: "إحنا الاتنين بنخاف على بعض أكتر من نفسنا", reply: "أحلى أمان في الدنيا إننا دايماً عيننا على بعض 🍵❤️" }
+                    ]
+                },
+                {
+                    question: "16. مين فينا بيحب القهوة أو الشاي أكتر؟ ☕🤎",
+                    options: [
+                        { text: "أنا مدمنة قهوة / شاي", reply: "أحلى كوباية قهوة هي اللي بشربها وإنتي قاعدة قدامي ☕❤️" },
+                        { text: "إنت اللي ما بتفوقش غير بيها", reply: "بفوق بصوتك وضحكتك قبل أي قهوة في الدنيا 😉" },
+                        { text: "إحنا الاتنين بنعشق القهوة والشاي سوا", reply: "أحلى مزاج لما بنشربهم وإحنا مع بعض ☕🤎" }
+                    ]
+                },
+                {
+                    question: "17. مين فينا بيبعت ميمز وفيديوهات مضحكة للتاني أكتر؟ 🤣📲",
+                    options: [
+                        { text: "أنا ببعتلك حاجات تفطسك ضحك", reply: "وبستنى رسايلك دي عشان أضحك من قلبي وسط زحمة اليوم 😂❤️" },
+                        { text: "إنت اللي بتغرقني فيديوهات", reply: "أي حاجة بتضحكني لازم أشاركها معاكي فوراً 💕" },
+                        { text: "إحنا الاتنين بنغرق بعض ميمز", reply: "أرشيف ضحك كامل معمول مخصوص لينا إحنا الاتنين 🤣📲" }
+                    ]
+                },
+                {
+                    question: "18. مين فينا بيدلع التاني أكتر؟ 👑✨",
+                    options: [
+                        { text: "أنا بدلعك علطول", reply: "دلعك ليا بيخليني حاسس إني أسعد إنسان على وجه الأرض 🥰" },
+                        { text: "إنت اللي مدلعني ومخليني أميرة", reply: "وإنتي فعلاً أميرتي وست البنات كلهم 👸❤️" },
+                        { text: "إحنا الاتنين بندلع بعض على طول", reply: "دلع متبادل بيخلي حياتنا كلها سكر 👑✨" }
+                    ]
+                },
+                {
+                    question: "19. مين فينا بيخطط لمستقبلنا وبيحلم بيه أكتر؟ 🏡💍",
+                    options: [
+                        { text: "أنا برسم كل تفاصيل بيتنا وحياتنا", reply: "وإن شاء الله ربنا يجمعنا في بيت واحد ونحقق كل أحلامنا سوا 🤲❤️" },
+                        { text: "إنت اللي بتتكلم عن مستقبلنا دايماً", reply: "لإني مش شايف مستقبلي وحياتي كلها غير معاكي إنتي وبس ✨" },
+                        { text: "إحنا الاتنين بنحلم بمستقبلنا سوا", reply: "نفس الحلم ونفس الطريق وربنا يكتبهولنا سوا 🏡💍" }
+                    ]
+                },
+                {
+                    question: "20. مين فينا بيكتب كلام حلو ورسايل طويلة للتاني؟ 💌✍️",
+                    options: [
+                        { text: "أنا بعبرلك عن مشاعري بالكلام", reply: "وكلامك بيفضل محفور في قلبي وبقراه ألف مرة ❤️" },
+                        { text: "إنت اللي بتكتبلي رسايل تدوخني", reply: "لو كتبتلك العمر كله مش هيكفي أوصف غلاوتك عندي 🥰" },
+                        { text: "إحنا الاتنين بنكتب لبعض أحلى كلام", reply: "كل رسالة بينا عبارة عن جواب حب صغير 💌❤️" }
+                    ]
+                },
+                {
+                    question: "21. مين فينا بيحب الحلويات والشوكولاتة أكتر؟ 🍫🍰",
+                    options: [
+                        { text: "أنا بعشق الشوكولاتة!", reply: "بس إنتي أحلى من أي شوكولاتة في الدنيا يا سكر 🍫😍" },
+                        { text: "إنت اللي بتحب الحلويات", reply: "حلاوة الدنيا كلها اتجمعت في وجودك جنبي ❤️" },
+                        { text: "إحنا الاتنين بنعشق الحلويات سوا", reply: "أحلى حتة شوكولاتة هي اللي بناكلها مع بعض 🍫🍰" }
+                    ]
+                },
+                {
+                    question: "22. مين فينا بيقفل المكالمة آخر واحد عشان مش عايز يسيب التاني؟ 📞💕",
+                    options: [
+                        { text: "أنا بقولك 'اقفل إنت الأول'", reply: "وبنفضل ربع ساعة نقول لبعض 'لا اقفلي إنتي' من كتر الحب 😂❤️" },
+                        { text: "إنت اللي بتطول في الكلام قبل ما نقفل", reply: "ما هو صوتك بيريح قلبي وماببقاش عايز المكالمة تخلص أبداً 🥰" },
+                        { text: "إحنا الاتنين بنفضل نقول لبعض اقفل إنت", reply: "أطول وداع في التاريخ وكل مرة بنرجع نكمل كلام 📞💕" }
+                    ]
+                },
+                {
+                    question: "23. مين فينا بيحب الخروج بالليل والتمشية في الجو الحلو أكتر؟ 🌃🚶‍♂️",
+                    options: [
+                        { text: "أنا بعشق التمشية بالليل", reply: "وأحلى تمشية في الدنيا وإيدي في إيدك تحت النجوم ✨❤️" },
+                        { text: "إنت اللي بتحب نتمشى سوا", reply: "التمشية معاكي بتخليني أنسى الدنيا وما فيها 💕" },
+                        { text: "إحنا الاتنين بنعشق التمشية بالليل سوا", reply: "الشارع بيكون أحلى بكتير وإيدينا في إيد بعض 🌃❤️" }
+                    ]
+                },
+                {
+                    question: "24. مين فينا بيشجع التاني ويديله طاقة إيجابية دايماً؟ 🌟💪",
+                    options: [
+                        { text: "أنا دايماً في ضهرك وبشجعك", reply: "ووجودك في ضهري بيديني قوة أواجه بيها الدنيا كلها ❤️" },
+                        { text: "إنت أكبر داعم ليا في حياتي", reply: "عايز أشوفك دايماً ناجحة ومحققة كل اللي بتحلمي بيه يا بطلتي 🌟" },
+                        { text: "إحنا الاتنين سند وضهر لبعض دايماً", reply: "بعضنا البعض في أي خطوة وأي حلم 💪❤️" }
+                    ]
+                },
+                {
+                    question: "25. مين فينا بيحب النوم أكتر وبيصحى بصعوبة؟ 😴🛌",
+                    options: [
+                        { text: "أنا بضبط 10 منبهات ومابصحاش", reply: "نوم العوافي يا قمر، بس أول ما تصحي كلميني علطول 😂❤️" },
+                        { text: "إنت اللي بتنام كتير", reply: "بس أول ما بسمع صوتك بفوق في ثانية واحدة 😍" },
+                        { text: "إحنا الاتنين بنحب النوم جداً", reply: "لو السرير ينادي إحنا الاتنين بنسمع النداء 😴🛌" }
+                    ]
+                },
+                {
+                    question: "26. مين فينا بيختار الأفلام أو المسلسلات اللي نتفرج عليها؟ 🎬🍿",
+                    options: [
+                        { text: "أنا ذوقي في الأفلام يكسب", reply: "أي فيلم معاكي بيبقى ممتع حتى لو شوفناه عشر مرات 🎥❤️" },
+                        { text: "إنت اللي بترشحلي حاجات حلوة", reply: "أهم حاجة نكون بنتفرج سوا وبنضحك من قلبنا 💕" },
+                        { text: "إحنا الاتنين بنقعد نختار ساعة وفي الآخر نعيد القديم", reply: "أحلى سهرة سينما في البيت مع الفشار 🎬🍿" }
+                    ]
+                },
+                {
+                    question: "27. مين فينا بيلاحظ لو التاني مغير حاجة في شكله أو لبسه؟ 👀✨",
+                    options: [
+                        { text: "أنا عيني بتلقط كل حاجة", reply: "دايماً مهتمة بأدق تفاصيلي وده بيفرحني أوي 🥰" },
+                        { text: "إنت بتاخد بالك من كل تفصيلة فيا", reply: "لإن عيني ما بتشوفش غيرك أصلاً يا ست البنات 😍" },
+                        { text: "إحنا الاتنين بنلقط كل تفصيلة في بعض", reply: "عشان تركيزنا كله دايماً على بعض 👀❤️" }
+                    ]
+                },
+                {
+                    question: "28. مين فينا بيحب الهزار والرخامة اللطيفة على التاني؟ 😜😂",
+                    options: [
+                        { text: "أنا بحب أرخم عليك وأغيظك", reply: "أحلى رخامة على قلبي، ببقى مبسوط وإحنا بنهزر سوا 😂❤️" },
+                        { text: "إنت اللي بترخم عليا علطول", reply: "ما هو من كتر حبي فيكي بحب أغيظك عشان أشوف ضحكتك 😉" },
+                        { text: "إحنا الاتنين بنرخم على بعض بحب", reply: "رخامة من نوع فاخر ما يحسش بيها غيرنا 😜😂" }
+                    ]
+                },
+                {
+                    question: "29. مين فينا بيحكي للتاني كل تفاصيل يومه أول بأول؟ 🗣️💬",
+                    options: [
+                        { text: "أنا بحكيلك اليوم من أوله لآخره", reply: "وبستمتع بكل كلمة بتحكيها كأني كنت معاكي في كل لحظة ❤️" },
+                        { text: "إنت اللي بتحكيلي كل حاجة بتحصل معاك", reply: "لإنك شريكة حياتي وصاحبتي اللي مابخبيش عنها حاجة 💕" },
+                        { text: "إحنا الاتنين بنحكي لبعض كل حاجة", reply: "مفيش أسرار بينا، إنتي أول وأهم حد أتكلم معاه 💬❤️" }
+                    ]
+                },
+                {
+                    question: "30. مين فينا بيحب الشتا والجو الساقع أكتر؟ 🌧️🧣",
+                    options: [
+                        { text: "أنا بعشق الشتا والمطر", reply: "الشتا معاكي ليه طعم تاني ودفى مفيش زيه في الدنيا ❄️❤️" },
+                        { text: "إنت اللي بتحب جو الشتا", reply: "أجمل حاجة في الشتا إننا بنقضيه سوا ويدفينا حبنا 🥰" },
+                        { text: "إحنا الاتنين بنحب الشتا والدفا سوا", reply: "أحلى شتا في الدنيا وإحنا متدفيين ببعض 🌧️🧣" }
+                    ]
+                },
+                {
+                    question: "31. مين فينا بيعرف يطبطب ويهدّي التاني لما يكون مضغوط؟ 🤍🫂",
+                    options: [
+                        { text: "أنا بهدّيك وأهون عليك", reply: "كلمة واحدة منك بتشيل جبل هم من على قلبي ❤️" },
+                        { text: "إنت أماني وراحتي وقت التعب", reply: "عمري ما هسيبك لوحدك في أي لحظة صعبة، دايماً جنبك ومعاكي 🫂" },
+                        { text: "إحنا الاتنين بنطبطب على بعض ونهونها", reply: "حضن وكلمة حلوة مننا يكفوا يشيلوا أي تعب 🤍🫂" }
+                    ]
+                },
+                {
+                    question: "32. مين فينا بيحب السفر والفسح وتجربة أماكن جديدة أكتر؟ ✈️🗺️",
+                    options: [
+                        { text: "أنا نفسي نلف العالم سوا", reply: "هنلف الدنيا كلها إيد في إيد ونعمل ذكريات في كل مكان 🌍❤️" },
+                        { text: "إنت اللي بتحب نكتشف أماكن جديدة", reply: "أي مكان في الدنيا معاكي بيكون جنة على الأرض ✨" },
+                        { text: "إحنا الاتنين عايزين نلف العالم سوا", reply: "أجمل رحلة في الدنيا هي اللي بنبدأها إيد في إيد ✈️❤️" }
+                    ]
+                },
+                {
+                    question: "33. مين فينا بيقول 'بحبك' أكتر في اليوم؟ ❤️🗣️",
+                    options: [
+                        { text: "أنا بقولها طول اليوم", reply: "وأنا قلبي بيرقص من الفرحة كل مرة بسمعها منك 🥰" },
+                        { text: "إنت اللي بتقولها في كل مكالمة", reply: "ولو قلتها مليون مرة في الثانية مش هتكفي حبي ليكي ❤️" },
+                        { text: "إحنا الاتنين بنقولها لبعض في كل وقت", reply: "أحلى كلمة في الدنيا لما تتقال مننا إحنا الاتنين ❤️✨" }
+                    ]
+                },
+                {
+                    question: "34. مين فينا محظوظ بالتاني أكتر؟ 🍀💍",
+                    options: [
+                        { text: "أنا محظوظة بيك أوي", reply: "لا والله أنا اللي ربنا كرمني بأجمل وأطيب إنسانة في الكون ❤️" },
+                        { text: "إنت محظوظ بيا طبعاً!", reply: "أنا أسعد وأحظ إنسان في الدنيا كلها عشان إنتي في حياتي 👑💕" },
+                        { text: "إحنا الاتنين محظوظين ببعض جداً", reply: "أحلى رزق في حياتي إننا لقينا بعض 🍀💍" }
+                    ]
+                },
+                {
+                    question: "35. السؤال الأخير: جاهزين نخلي 2027 أحلى سنة في عمرنا سوا؟ 🎆🥂",
+                    options: [
+                        { text: "جاهزة جداً وطايرة من الفرحة! ❤️", reply: "وعد مني إنها هتكون سنة كلها حب وضحك وتحقيق أحلامنا سوا يا كل دنيتي 🎆💍" },
+                        { text: "معاك إنت أي سنة بتكون حلوة 🥰", reply: "يا رب يديمك نعمة في حياتي العمر كله، بحبك أوي يا ست البنات ❤️✨" },
+                        { text: "إحنا الاتنين جاهزين نكسر الدنيا في 2027", reply: "سنتنا بإذن الله وهتكون أحلى بداية لسنين عمرنا كلها سوا 🎆🥂❤️" }
+                    ]
+                }
+            ]
+        };
+    </script>
+    <!-- ===================================================================== -->
+</head>
+<body>
+    <!-- خلفية النجوم المتلألئة -->
+    <canvas id="starfield"></canvas>
+    <!-- مشغل الأغنية (MP3) -->
+    <audio id="bg-music" loop preload="auto"></audio>
+
+    <!-- إشعار عائم (Toast Notification) بديل أنيق لـ alert -->
+    <div id="toast-box" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[120] hidden transition-all duration-300 w-[90%] max-w-md">
+        <div class="glass-card px-5 py-3.5 rounded-2xl border border-roseGold/60 text-roseGold text-sm font-semibold shadow-2xl flex items-center justify-center gap-2 text-center">
+            <i class="fa-solid fa-sparkles text-blush"></i>
+            <span id="toast-msg">تم بنجاح</span>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         نافذة تكبير الصورة (Lightbox Modal) لعرض الصورة وقصتها كاملة
+         ===================================================================== -->
+    <div id="lightbox-modal" onclick="closeLightbox(event)" class="fixed inset-0 z-[110] hidden bg-black/90 backdrop-blur-xl flex items-center justify-center p-4">
+        <div class="glass-card max-w-2xl w-full rounded-3xl overflow-hidden border border-roseGold/40 relative animate-float" onclick="event.stopPropagation()">
+            <button onclick="closeLightbox()" class="absolute top-4 left-4 z-20 w-10 h-10 rounded-full bg-black/60 text-white hover:bg-blush transition flex items-center justify-center cursor-pointer">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+            <div class="bg-black flex items-center justify-center max-h-[60vh] overflow-hidden">
+                <img id="lightbox-img" src="" alt="صورة الذكرى" class="w-full h-auto max-h-[60vh] object-contain">
+            </div>
+            <div class="p-6 text-right">
+                <span id="lightbox-date" class="inline-block px-3 py-1 rounded-full bg-blush/20 text-blush text-xs font-bold mb-2"></span>
+                <h3 id="lightbox-title" class="text-xl sm:text-2xl font-bold text-roseGold mb-2"></h3>
+                <p id="lightbox-story" class="text-gray-200 text-sm sm:text-base leading-relaxed"></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         1. شاشة البداية والقفل (Lock Screen) + عداد عمر العلاقة
+         ===================================================================== -->
+    <div id="welcome-screen" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#060311]/95 backdrop-blur-2xl transition-all duration-1000 overflow-y-auto">
+        <div class="glass-card max-w-lg w-full rounded-3xl p-6 sm:p-8 text-center relative overflow-hidden border border-roseGold/35 shadow-2xl my-auto">
+            <div class="absolute -top-24 -right-24 w-48 h-48 bg-blush/20 rounded-full blur-3xl pointer-events-none"></div>
+            <div class="absolute -bottom-24 -left-24 w-48 h-48 bg-gold/20 rounded-full blur-3xl pointer-events-none"></div>
+
+            <div class="relative z-10">
+                <div class="w-20 h-20 mx-auto mb-4 rounded-full bg-gradient-to-tr from-blush to-roseGold p-[2px] animate-float">
+                    <div class="w-full h-full bg-night rounded-full flex items-center justify-center">
+                        <i class="fa-solid fa-gift text-3xl text-roseGold animate-heartbeat"></i>
+                    </div>
+                </div>
+
+                <h1 class="text-2xl sm:text-3xl font-extrabold mb-1 text-rosegold-gradient">
+                    مفاجأة ليلة رأس السنة  <span id="welcome-name">حبيبتي</span> ✨
+                </h1>
+                <p class="text-gray-300 text-xs sm:text-sm mb-5">
+                    حاجة عملتها من قلبي ليكي بمناسبة 2027 <span id="welcome-nick" class="text-blush font-bold"></span>
+                </p>
+
+                <!-- عداد عمر العلاقة بالثواني والدقائق والساعات والأيام -->
+                <div class="bg-night/80 rounded-2xl p-4 mb-5 border border-blush/30">
+                    <p class="text-xs text-roseGold font-semibold mb-2.5">
+                        <i class="fa-solid fa-heart text-blush animate-pulse ml-1"></i> إحنا مع بعض بقالنا:
+                    </p>
+                    <div class="grid grid-cols-4 gap-2 text-center" dir="ltr">
+                        <div class="bg-velvet/80 rounded-xl p-2 border border-white/5">
+                            <span id="rel-days" class="block text-lg sm:text-xl font-bold text-roseGold">0</span>
+                            <span class="text-[10px] text-gray-400 font-cairo">يوم</span>
+                        </div>
+                        <div class="bg-velvet/80 rounded-xl p-2 border border-white/5">
+                            <span id="rel-hours" class="block text-lg sm:text-xl font-bold text-roseGold">0</span>
+                            <span class="text-[10px] text-gray-400 font-cairo">ساعة</span>
+                        </div>
+                        <div class="bg-velvet/80 rounded-xl p-2 border border-white/5">
+                            <span id="rel-mins" class="block text-lg sm:text-xl font-bold text-roseGold">0</span>
+                            <span class="text-[10px] text-gray-400 font-cairo">دقيقة</span>
+                        </div>
+                        <div class="bg-velvet/80 rounded-xl p-2 border border-white/5">
+                            <span id="rel-secs" class="block text-lg sm:text-xl font-bold text-blush">0</span>
+                            <span class="text-[10px] text-gray-400 font-cairo">ثانية</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- حقل كلمة السر + زر التلميح -->
+                <div id="password-container" class="mb-5 hidden">
+                    <div class="relative">
+                        <input type="password" id="password-input" placeholder="اكتبي كلمة السر هنا..." 
+                            class="w-full px-4 py-3 rounded-2xl bg-white/5 border border-roseGold/35 text-center text-white placeholder-gray-400 focus:outline-none focus:border-blush transition-all">
+                    </div>
+                    <div class="flex items-center justify-center gap-3 mt-2">
+                        <button type="button" onclick="togglePasswordHint()" class="text-xs text-roseGold/90 hover:text-gold underline cursor-pointer">
+                            <i class="fa-regular fa-lightbulb ml-1"></i> محتاجة تلميح؟
+                        </button>
+                    </div>
+                    <p id="password-hint" class="text-xs text-gold mt-1.5 hidden"></p>
+                    <p id="password-error" class="text-xs text-rose-400 mt-1.5 hidden">لأ مش ده الباسورد يا قمر، جربي تاني 😉❤️</p>
+                </div>
+
+                <button id="unlock-btn" class="w-full py-3.5 px-6 rounded-2xl bg-gradient-to-r from-blush via-rose-500 to-amber-500 text-white font-bold text-base sm:text-lg shadow-lg shadow-blush/30 hover:shadow-blush/50 transform hover:-translate-y-0.5 active:scale-95 transition-all cursor-pointer">
+                    افتحي هديتك يا ستهم 🎁❤️
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         2. المحتوى الرئيسي للموقع
+         ===================================================================== -->
+    <main id="main-content" class="relative z-10 hidden opacity-0 transition-opacity duration-1000 pb-24">
+        
+        <!-- شريط التنقل العلوي -->
+        <header class="sticky top-0 z-40 backdrop-blur-md bg-night/75 border-b border-roseGold/15">
+            <div class="max-w-6xl mx-auto py-3 px-4 sm:px-6 flex flex-wrap justify-between items-center gap-2">
+                <div class="flex items-center gap-2">
+                    <i class="fa-solid fa-sparkles text-roseGold"></i>
+                    <span class="font-amiri text-xl text-roseGold font-bold">ليلة رأس السنة 2027</span>
+                </div>
+                
+                <div class="flex items-center gap-2">
+                    <!-- زر تشغيل/إيقاف الأغنية (أيقونة فقط) -->
+                    <button id="music-toggle-btn" onclick="toggleAmbientMusic()" class="glass-card w-9 h-9 rounded-full text-xs text-gray-100 hover:border-roseGold transition flex items-center justify-center cursor-pointer" title="تشغيل/إيقاف الأغنية">
+                        <i id="music-icon" class="fa-solid fa-volume-xmark text-blush"></i>
+                    </button>
+
+                    <!-- زر إطلاق الألعاب النارية -->
+                    <button onclick="launchFireworks()" class="glass-card px-3.5 py-2 rounded-full text-xs text-roseGold hover:bg-roseGold/10 transition flex items-center gap-1.5 cursor-pointer">
+                        <i class="fa-solid fa-fireworks fa-wand-magic-sparkles text-blush"></i>
+                        <span>احتفال 🎆</span>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- القسم 1: الواجهة الرئيسية والعداد التنازلي لـ 2027 -->
+        <section class="max-w-4xl mx-auto px-4 pt-10 pb-12 text-center">
+            <div class="inline-block px-4 py-1.5 rounded-full bg-blush/15 border border-blush/35 text-blush text-xs sm:text-sm font-semibold mb-4">
+                ✨ كل سنة وإنتي معايا ومنورة حياتي ✨
+            </div>
+            
+            <h1 class="text-3xl sm:text-6xl font-extrabold mb-4 leading-tight">
+                سنة جديدة سعيدة عليكي <br class="sm:hidden">
+                <span id="hero-name" class="text-rosegold-gradient font-amiri">يا حبيبتي</span> ❤️
+            </h1>
+            
+            <p id="hero-subtitle" class="text-gray-300 text-sm sm:text-lg max-w-2xl mx-auto leading-relaxed font-light mb-8"></p>
+
+            <!-- العداد التنازلي لليلة رأس السنة 2027 -->
+            <div class="glass-card rounded-3xl p-5 sm:p-8 max-w-3xl mx-auto border border-roseGold/35 relative">
+                <div class="flex flex-col sm:flex-row items-center justify-between gap-2 mb-5">
+                    <h2 class="text-sm sm:text-base text-roseGold font-bold">
+                        <i class="fa-regular fa-clock ml-1"></i> فاضل قد إيه على نص الليل و2027؟
+                    </h2>
+                    <button onclick="previewMidnightCelebration()" class="text-xs px-3.5 py-1.5 rounded-full bg-blush/20 text-roseGold hover:bg-blush/30 border border-blush/40 transition cursor-pointer">
+                        <i class="fa-solid fa-sparkles ml-1"></i> احتفلي دلوقتي حالاً 🎆
+                    </button>
+                </div>
+                
+                <div id="countdown-grid" class="grid grid-cols-4 gap-2 sm:gap-5 text-center" dir="ltr">
+                    <div class="bg-night/85 rounded-2xl p-3 sm:p-5 border border-white/10">
+                        <span id="days" class="block text-2xl sm:text-5xl font-extrabold text-rosegold-gradient">00</span>
+                        <span class="text-xs sm:text-sm text-gray-400 mt-1 block font-cairo">يوم</span>
+                    </div>
+                    <div class="bg-night/85 rounded-2xl p-3 sm:p-5 border border-white/10">
+                        <span id="hours" class="block text-2xl sm:text-5xl font-extrabold text-rosegold-gradient">00</span>
+                        <span class="text-xs sm:text-sm text-gray-400 mt-1 block font-cairo">ساعة</span>
+                    </div>
+                    <div class="bg-night/85 rounded-2xl p-3 sm:p-5 border border-white/10">
+                        <span id="minutes" class="block text-2xl sm:text-5xl font-extrabold text-rosegold-gradient">00</span>
+                        <span class="text-xs sm:text-sm text-gray-400 mt-1 block font-cairo">دقيقة</span>
+                    </div>
+                    <div class="bg-night/85 rounded-2xl p-3 sm:p-5 border border-white/10">
+                        <span id="seconds" class="block text-2xl sm:text-5xl font-extrabold text-blush">00</span>
+                        <span class="text-xs sm:text-sm text-gray-400 mt-1 block font-cairo">ثانية</span>
+                    </div>
+                </div>
+
+                <div id="new-year-arrived" class="hidden py-5">
+                    <p class="text-2xl sm:text-4xl font-amiri text-gold font-bold animate-bounce mb-2">
+                        🎉 هابي نيو يير 2027 يا أجمل حد في الدنيا! 🎉
+                    </p>
+                    <p class="text-sm text-gray-200">يا رب سنة كلها فرحة وضحك وتحقيق كل اللي نفسنا فيه سوا ❤️</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             القسم 2: ألبوم الصور والذكريات التفاعلي (Polaroid Gallery + Upload)
+             ===================================================================== -->
+        <section class="max-w-5xl mx-auto px-4 py-12">
+            <div class="flex flex-col sm:flex-row items-center justify-between gap-4 mb-8 text-center sm:text-right">
+                <div>
+                    <h2 class="text-2xl sm:text-4xl font-bold text-rosegold-gradient mb-1">ألبوم صورنا وذكرياتنا 📸❤️</h2>
+                    <p class="text-gray-400 text-xs sm:text-sm">اضغطي على أي صورة عشان تكبريها وتقري حكايتها، أو ضيفي صور لينا من موبايلك دلوقتي!</p>
+                </div>
+                <div class="flex flex-wrap justify-center gap-2">
+                    <button onclick="toggleUploadPanel()" class="px-4 py-2.5 rounded-2xl bg-gradient-to-r from-blush to-rose-600 text-white text-xs sm:text-sm font-bold shadow-lg shadow-blush/25 hover:opacity-95 transition cursor-pointer flex items-center gap-2">
+                        <i class="fa-solid fa-camera"></i> ضيفوا صورة جديدة دلوقتي
+                    </button>
+                    <button id="clear-custom-photos-btn" onclick="clearCustomPhotos()" class="hidden px-3.5 py-2.5 rounded-2xl bg-white/10 hover:bg-rose-950/60 text-gray-300 text-xs border border-white/15 transition cursor-pointer" title="مسح الصور المضافة يدوياً">
+                        <i class="fa-solid fa-trash-can ml-1 text-rose-400"></i> مسح المضاف
+                    </button>
+                </div>
+            </div>
+
+            <!-- لوحة رفع صورة جديدة من الموبايل أو الكمبيوتر -->
+            <div id="upload-photo-panel" class="hidden glass-card rounded-3xl p-6 mb-10 border border-roseGold/40">
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="text-lg font-bold text-roseGold"><i class="fa-solid fa-image ml-2 text-blush"></i>إضافة صورة جديدة لألبومنا</h3>
+                    <button onclick="toggleUploadPanel()" class="text-gray-400 hover:text-white cursor-pointer"><i class="fa-solid fa-xmark"></i></button>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
+                    <!-- منطقة اختيار الصورة ومعاينتها -->
+                    <div class="flex flex-col items-center justify-center border-2 border-dashed border-roseGold/40 rounded-2xl p-5 bg-night/60 text-center">
+                        <img id="upload-preview" src="" alt="معاينة" class="hidden max-h-44 rounded-xl mb-3 object-cover shadow-md">
+                        <label for="photo-file-input" class="cursor-pointer flex flex-col items-center">
+                            <div class="w-12 h-12 rounded-full bg-blush/20 text-blush flex items-center justify-center text-xl mb-2">
+                                <i class="fa-solid fa-cloud-arrow-up"></i>
+                            </div>
+                            <span class="text-sm font-bold text-roseGold">اختاري صورة من الاستوديو / الجهاز</span>
+                            <span class="text-[11px] text-gray-400 mt-1">بتتحفظ تلقائياً في ألبوم الصفحة</span>
+                        </label>
+                        <input type="file" id="photo-file-input" accept="image/*" class="hidden" onchange="handleImageSelect(event)">
+                    </div>
+
+                    <!-- بيانات الصورة -->
+                    <div class="space-y-3">
+                        <input type="text" id="photo-title" placeholder="عنوان الذكرى (مثال: أحلى سيلفي لينا)" class="w-full px-4 py-2.5 rounded-xl bg-night/80 border border-white/15 text-sm text-white focus:outline-none focus:border-roseGold">
+                        <input type="text" id="photo-date" placeholder="التاريخ (مثال: ليلة رأس السنة 2027)" class="w-full px-4 py-2.5 rounded-xl bg-night/80 border border-white/15 text-sm text-white focus:outline-none focus:border-roseGold">
+                        <textarea id="photo-story" rows="3" placeholder="اكتبي تعليق أو حكاية الصورة دي..." class="w-full px-4 py-2.5 rounded-xl bg-night/80 border border-white/15 text-sm text-white focus:outline-none focus:border-roseGold"></textarea>
+                        
+                        <div class="flex justify-end gap-2 pt-1">
+                            <button onclick="saveUploadedPhoto()" class="w-full sm:w-auto px-6 py-2.5 rounded-xl bg-gradient-to-r from-roseGold to-gold text-night font-bold text-sm hover:opacity-95 transition cursor-pointer">
+                                حفظ الصورة في الألبوم ✨
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- شبكة عرض الصور بإطارات بولارويد -->
+            <div id="memories-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7">
+                <!-- تُبنى تلقائياً عبر الجافاسكربت -->
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             القسم 3: ظرف الرسالة السرية ثلاثي الأبعاد + الآلة الكاتبة
+             ===================================================================== -->
+        <section class="max-w-3xl mx-auto px-4 py-12">
+            <div class="text-center mb-8">
+                <h2 class="text-2xl sm:text-4xl font-bold text-rosegold-gradient mb-2">جواب سري ليكي لوحدك 💌</h2>
+                <p class="text-gray-400 text-xs sm:text-sm">اضغطي على الختم الذهبي عشان تفتحي الجواب وتقري كلامي ليكي</p>
+            </div>
+
+            <div class="envelope-wrapper max-w-xl mx-auto">
+                <!-- واجهة الظرف المغلق -->
+                <div id="envelope-box" onclick="openSecretEnvelope()" class="relative cursor-pointer group mx-auto max-w-md h-56 rounded-3xl bg-gradient-to-br from-burgundy via-velvet to-navyDeep border-2 border-roseGold/45 shadow-2xl flex flex-col items-center justify-center overflow-hidden transition-all hover:scale-[1.02]">
+                    <!-- غطاء الظرف العلوي -->
+                    <div class="envelope-flap absolute top-0 left-0 right-0 h-28 bg-gradient-to-b from-blush/35 to-burgundy/95 border-b border-roseGold/35 rounded-t-3xl z-20 flex items-end justify-center pb-3">
+                        <div class="w-12 h-12 rounded-full bg-gradient-to-tr from-roseGold to-gold text-night flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-heart text-xl text-burgundy"></i>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-20 text-center z-10 px-4">
+                        <p class="font-amiri text-xl text-roseGold font-bold">إلى أغلى إنسانة في دنيتي</p>
+                        <span class="text-xs text-gray-200 mt-1.5 inline-block bg-white/10 px-3.5 py-1 rounded-full">
+                            <i class="fa-solid fa-hand-pointer ml-1 text-blush"></i> اضغطي لفض الختم
+                        </span>
+                    </div>
+                </div>
+
+                <!-- ورقة الرسالة المفتوحة بتأثير الآلة الكاتبة -->
+                <div id="letter-paper" class="hidden mt-6 glass-card rounded-3xl p-6 sm:p-10 border-2 border-roseGold/45 relative shadow-2xl">
+                    <div class="flex justify-between items-center border-b border-roseGold/20 pb-4 mb-5">
+                        <span class="text-roseGold font-amiri text-lg font-bold"><i class="fa-solid fa-feather-pointed ml-2"></i>من قلبي ليكي</span>
+                        <button onclick="replayTypewriter()" class="text-xs text-gray-300 hover:text-roseGold transition cursor-pointer">
+                            <i class="fa-solid fa-rotate-right ml-1"></i> اعيدي الكتابة
+                        </button>
+                    </div>
+                    
+                    <div id="typewriter-text" class="font-amiri text-xl sm:text-2xl text-gray-100 leading-loose whitespace-pre-line typewriter-cursor min-h-[170px]"></div>
+                    
+                    <div class="mt-6 pt-4 border-t border-white/10 text-left">
+                        <span class="font-amiri text-xl text-roseGold font-bold" id="letter-signature"></span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             القسم 4: برطمان أسباب حبي ليكي (Interactive Love Jar)
+             ===================================================================== -->
+        <section class="max-w-3xl mx-auto px-4 py-12">
+            <div class="glass-card rounded-3xl p-6 sm:p-10 text-center border border-blush/35 relative overflow-hidden">
+                <div class="absolute -top-16 -left-16 w-40 h-40 bg-blush/15 rounded-full blur-2xl pointer-events-none"></div>
+                
+                <h2 class="text-2xl sm:text-4xl font-bold text-rosegold-gradient mb-2">برطمان أسباب حبي ليكي 🫙❤️</h2>
+                <p class="text-gray-400 text-xs sm:text-sm mb-5">اضغطي على البرطمان أو الزر عشان تطلعي ورقة جديدة وتعرفي بحبك ليه</p>
+
+                <!-- عداد الأسباب المفتوحة -->
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-night/85 border border-roseGold/30 text-xs text-roseGold mb-6">
+                    <i class="fa-solid fa-heart text-blush"></i>
+                    <span>فتحتي <strong id="reasons-counter">0</strong> من <strong id="reasons-total">15</strong> سبب</span>
+                </div>
+
+                <!-- شكل البرطمان الزجاجي التفاعلي -->
+                <div onclick="drawLoveReason()" class="cursor-pointer group mx-auto w-28 h-32 mb-6 relative flex flex-col items-center justify-center transition-transform hover:scale-105 active:scale-95" title="اضغطي لسحب ورقة">
+                    <!-- غطاء البرطمان -->
+                    <div class="w-16 h-3.5 bg-gradient-to-r from-roseGold to-gold rounded-t-lg shadow-md"></div>
+                    <!-- جسم البرطمان -->
+                    <div class="w-24 h-28 rounded-b-3xl rounded-t-xl bg-white/10 border-2 border-roseGold/50 backdrop-blur-md flex flex-wrap items-center justify-center gap-1 p-2 overflow-hidden shadow-inner">
+                        <i class="fa-solid fa-heart text-blush text-sm animate-bounce"></i>
+                        <i class="fa-solid fa-heart text-roseGold text-xs animate-pulse"></i>
+                        <i class="fa-solid fa-heart text-rose-400 text-base"></i>
+                        <i class="fa-solid fa-heart text-gold text-xs animate-bounce"></i>
+                        <i class="fa-solid fa-heart text-blush text-sm"></i>
+                    </div>
+                </div>
+
+                <!-- ورقة السبب المسحوب -->
+                <div id="reason-display-box" class="min-h-[120px] flex items-center justify-center p-6 rounded-2xl bg-gradient-to-br from-velvet/95 to-night/95 border border-roseGold/30 mb-6 transition-all">
+                    <p id="reason-text" class="font-amiri text-xl sm:text-2xl text-white leading-relaxed">
+                        "اضغطي على البرطمان عشان تطلعي أول ورقة..."
+                    </p>
+                </div>
+
+                <button onclick="drawLoveReason()" class="px-7 py-3.5 rounded-2xl bg-gradient-to-r from-blush to-amber-500 text-white font-bold text-base shadow-lg shadow-blush/25 hover:shadow-blush/45 active:scale-95 transition-all cursor-pointer">
+                    <i class="fa-solid fa-hand-holding-heart ml-2"></i> طلّعي سبب جديد ❤️
+                </button>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             القسم 5: لعبة "مين فينا؟ / اختبارنا الصغير" (Mini Couple Quiz)
+             ===================================================================== -->
+        <section class="max-w-3xl mx-auto px-4 py-12">
+            <div class="glass-card rounded-3xl p-6 sm:p-10 border border-roseGold/35">
+                <div class="text-center mb-6">
+                    <span class="px-3 py-1 rounded-full bg-roseGold/15 text-roseGold text-xs font-bold">لعبة خفيفة لينا 🎮❤️</span>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-rosegold-gradient mt-2 mb-1">اختبارنا الصغير: مين فينا؟ 😂</h2>
+                    <p class="text-gray-400 text-xs sm:text-sm">جاوبي بصراحة وشوفي ردي عليكي في كل سؤال</p>
+                </div>
+
+                <div id="quiz-container">
+                    <div class="flex justify-between items-center text-xs text-gray-400 mb-3">
+                        <span id="quiz-progress">سؤال 1 من 4</span>
+                        <span class="text-blush font-semibold">علاقتنا 100% حب</span>
+                    </div>
+
+                    <div class="p-5 sm:p-6 rounded-2xl bg-night/80 border border-white/10 mb-5">
+                        <h3 id="quiz-question" class="text-lg sm:text-xl font-bold text-white mb-5"></h3>
+                        <div id="quiz-options" class="space-y-3"></div>
+                    </div>
+
+                    <!-- رد السؤال -->
+                    <div id="quiz-feedback" class="hidden p-4 rounded-2xl bg-blush/15 border border-blush/40 text-roseGold text-sm sm:text-base font-semibold mb-4"></div>
+
+                    <div class="text-left">
+                        <button id="quiz-next-btn" onclick="nextQuizQuestion()" class="hidden px-6 py-2.5 rounded-xl bg-roseGold text-night font-bold text-sm hover:opacity-90 transition cursor-pointer">
+                            السؤال اللي بعده <i class="fa-solid fa-arrow-left mr-1"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- النتيجة النهائية للعبة -->
+                <div id="quiz-result" class="hidden text-center py-6">
+                    <div class="w-16 h-16 mx-auto mb-3 rounded-full bg-blush/20 text-blush flex items-center justify-center text-3xl animate-heartbeat">
+                        <i class="fa-solid fa-trophy"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-roseGold mb-2">النتيجة: إحنا لايقين على بعض بنسبة 1000%! 🥰</h3>
+                    <p class="text-gray-300 text-sm sm:text-base max-w-lg mx-auto leading-relaxed mb-5">
+                        مهما اختلفنا في مين بيحب التاني أكتر أو مين بيتأخر في المواعيد، الأكيد إننا أحلى ثنائي في الدنيا و2027 هتكون سنتنا!
+                    </p>
+                    <button onclick="restartQuiz()" class="px-5 py-2 rounded-xl bg-white/10 hover:bg-white/15 text-xs text-roseGold border border-roseGold/30 cursor-pointer">
+                        العبها تاني 🔄
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             القسم 6: كبسولة أمنيات 2027 (2027 Wish Capsule)
+             ===================================================================== -->
+        <section class="max-w-3xl mx-auto px-4 py-12">
+            <div class="glass-card rounded-3xl p-6 sm:p-10 border border-roseGold/35 relative overflow-hidden">
+                <div class="text-center mb-6">
+                    <div class="w-14 h-14 mx-auto mb-3 rounded-2xl bg-roseGold/15 border border-roseGold/35 flex items-center justify-center text-roseGold text-2xl">
+                        <i class="fa-solid fa-star-and-crescent"></i>
+                    </div>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-rosegold-gradient mb-2">كبسولة أمنيات 2027 🌠</h2>
+                    <p class="text-gray-300 text-xs sm:text-sm">اكتبي أمنيتك للسنة الجديدة واقفلي عليها الكبسولة عشان نحققها سوا</p>
+                </div>
+
+                <div class="flex flex-col sm:flex-row gap-3 mb-6">
+                    <input type="text" id="wish-input" placeholder="نفسك في إيه في 2027 يا ست البنات؟..." 
+                        class="flex-1 px-4 py-3.5 rounded-2xl bg-night/85 border border-roseGold/35 text-white placeholder-gray-400 focus:outline-none focus:border-blush text-sm">
+                    <button onclick="addWishToCapsule()" class="px-6 py-3.5 rounded-2xl bg-gradient-to-r from-roseGold to-gold text-night font-bold text-sm hover:opacity-95 transition cursor-pointer whitespace-nowrap">
+                        <i class="fa-solid fa-lock ml-1"></i> اقفلي الكبسولة ✨
+                    </button>
+                </div>
+
+                <!-- قائمة الأمنيات المحفوظة -->
+                <div id="wishes-list" class="space-y-3"></div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             القسم 7: الخاتمة التفاعلية (السؤال الكبير)
+             ===================================================================== -->
+        <section class="max-w-3xl mx-auto px-4 py-12 text-center">
+            <div class="glass-card rounded-3xl p-8 sm:p-12 border-2 border-blush/45 relative overflow-hidden">
+                <div class="relative z-10">
+                    <div class="w-16 h-16 mx-auto mb-5 rounded-full bg-blush/20 flex items-center justify-center text-blush text-3xl animate-heartbeat">
+                        <i class="fa-solid fa-heart"></i>
+                    </div>
+
+                    <h2 class="text-2xl sm:text-4xl font-extrabold mb-3 text-white leading-snug">
+                        تكملي معايا 2027 وكل السنين الجاية؟ 💍❤️
+                    </h2>
+                    <p id="proposal-sub" class="text-gray-300 text-xs sm:text-base mb-8">
+                        فكري كويس قبل ما تختاري (بس خلي بالك زرار "لأ" بيهرب النهاردة 😉)
+                    </p>
+
+                    <div id="proposal-buttons" class="flex flex-wrap items-center justify-center gap-4 min-h-[90px]">
+                        <button id="yes-btn" onclick="acceptProposal()" class="px-8 py-4 rounded-2xl bg-gradient-to-r from-blush to-rose-600 text-white font-bold text-lg sm:text-xl shadow-lg shadow-blush/40 hover:shadow-blush/70 transition-all duration-300 cursor-pointer">
+                            أكيد طبعاً ❤️
+                        </button>
+
+                        <button id="no-btn" onclick="handleNoClick()" class="px-6 py-3 rounded-2xl bg-white/10 hover:bg-white/15 text-gray-300 font-semibold text-sm sm:text-base border border-white/10 transition-all duration-200 cursor-pointer">
+                            لأ 😢
+                        </button>
+                    </div>
+
+                    <!-- رسالة الاحتفال النهائية -->
+                    <div id="accepted-message" class="hidden mt-6">
+                        <div class="p-6 sm:p-8 rounded-2xl bg-gradient-to-r from-blush/20 via-roseGold/15 to-blush/20 border border-roseGold/45">
+                            <h3 class="text-2xl sm:text-3xl font-amiri font-bold text-roseGold mb-3">
+                               يارب سنيننن العمرررر كلها سواء يكل ما ليا🌏❤️
+                            </h3>
+                            <p class="text-gray-200 text-sm sm:text-lg leading-relaxed">
+                                أوعدك إن 2027 هتكون سنة حلوه في حياتنا، وهفضل دايماً جنبك وسندك وبحبك أكتر من امبارح.
+                            </p>
+                            <p class="mt-4 text-roseGold font-amiri text-xl font-bold">
+                                — <span id="signature-name">حبيبك للأبد</span>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- تذييل الصفحة -->
+        <footer class="text-center text-gray-500 text-xs pt-6">
+            <p>اتعمل بكل ❤️ مخصوص لـ <span id="footer-name" class="text-roseGold/85">حبيبتي</span> • ليلة رأس السنة 2027</p>
+        </footer>
+    </main>
+
+    <!-- =====================================================================
+         🚀 الأكواد البرمجية المتكاملة (Logic, Audio, Photos, Quiz, Animations)
+         ===================================================================== -->
+    <script>
+        let seenReasons = new Set();
+        let allMemories = [];
+        let customMemoriesCount = 0;
+        let pendingUploadedImageBase64 = "";
+        let savedWishes = [];
+        let currentQuizIndex = 0;
+        let typewriterTimeout = null;
+        let isMusicPlaying = false;
+        let relTimerInterval = null;
+        let newYearTimerInterval = null;
+
+        // تهيئة الصفحة عند التحميل
+        document.addEventListener("DOMContentLoaded", () => {
+            // تعبئة البيانات من CONFIG
+            document.getElementById("welcome-name").textContent = CONFIG.herName;
+            document.getElementById("welcome-nick").textContent = CONFIG.nickname ? `(${CONFIG.nickname})` : "";
+            document.getElementById("hero-name").textContent = CONFIG.herName;
+            document.getElementById("footer-name").textContent = CONFIG.herName;
+            document.getElementById("signature-name").textContent = CONFIG.myName;
+            document.getElementById("letter-signature").textContent = CONFIG.myName;
+            document.getElementById("hero-subtitle").textContent = CONFIG.heroSubtitle;
+            document.getElementById("reasons-total").textContent = CONFIG.loveReasons.length;
+
+            // إعداد شاشة كلمة السر
+            const passContainer = document.getElementById("password-container");
+            const passInput = document.getElementById("password-input");
+            const passHint = document.getElementById("password-hint");
+            const passError = document.getElementById("password-error");
+            const unlockBtn = document.getElementById("unlock-btn");
+
+            if (CONFIG.secretPassword && CONFIG.secretPassword.trim() !== "") {
+                passContainer.classList.remove("hidden");
+                passHint.textContent = CONFIG.passwordHint;
+            }
+
+            function tryUnlock() {
+                if (!CONFIG.secretPassword || CONFIG.secretPassword.trim() === "" || passInput.value.trim() === CONFIG.secretPassword) {
+                    unlockGift();
+                } else {
+                    passError.classList.remove("hidden");
+                    passInput.classList.add("border-rose-500");
+                }
+            }
+
+            unlockBtn.addEventListener("click", tryUnlock);
+            passInput.addEventListener("keypress", (e) => {
+                if (e.key === "Enter") tryUnlock();
+            });
+
+            // تحميل البيانات المحفوظة في localStorage
+            loadLocalStorageData();
+
+            // بناء الأقسام التفاعلية
+            renderMemories();
+            renderQuizQuestion();
+            renderWishes();
+
+            // تشغيل العدادات والنجوم
+            startRelationshipTimer();
+            startNewYearCountdown();
+            initStarfield();
+        });
+
+        function togglePasswordHint() {
+            document.getElementById("password-hint").classList.toggle("hidden");
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById("toast-box");
+            document.getElementById("toast-msg").textContent = message;
+            toast.classList.remove("hidden");
+            setTimeout(() => toast.classList.add("hidden"), 3400);
+        }
+
+        // تحميل البيانات من localStorage (الصور المرفوعة، الأمنيات)
+        function loadLocalStorageData() {
+            try {
+                const customPhotos = JSON.parse(localStorage.getItem("ny2027_eg_photos") || "[]");
+                customMemoriesCount = customPhotos.length;
+                allMemories = [...CONFIG.memories, ...customPhotos];
+                updateClearPhotosButton();
+
+                const storedWishes = JSON.parse(localStorage.getItem("ny2027_eg_wishes") || "null");
+                savedWishes = storedWishes || [
+                    "إن 2027 تكون سنة خير وسعادة علينا ونفضل دايماً سوا ❤️"
+                ];
+            } catch (e) {
+                allMemories = [...CONFIG.memories];
+            }
+        }
+
+        // 1. فتح شاشة القفل وتشغيل الأغنية بعد نجاح الباسورد
+        function unlockGift() {
+            const welcomeScreen = document.getElementById("welcome-screen");
+            const mainContent = document.getElementById("main-content");
+
+            launchFireworks();
+            toggleAmbientMusic(true);
+
+            welcomeScreen.style.opacity = "0";
+            welcomeScreen.style.transform = "scale(1.04)";
+
+            setTimeout(() => {
+                welcomeScreen.classList.add("hidden");
+                mainContent.classList.remove("hidden");
+                setTimeout(() => mainContent.style.opacity = "1", 50);
+            }, 800);
+        }
+
+        // تحويل التاريخ المحلي بأمان (YYYY-MM-DDTHH:MM:SS)
+        function parseLocalDateTime(dateStr) {
+            if (!dateStr) return NaN;
+            const match = String(dateStr).trim().match(
+                /^(\d{4})-(\d{1,2})-(\d{1,2})[T ](\d{1,2}):(\d{1,2})(?::(\d{1,2}))?/
+            );
+            if (match) {
+                return new Date(
+                    Number(match[1]),
+                    Number(match[2]) - 1,
+                    Number(match[3]),
+                    Number(match[4]),
+                    Number(match[5]),
+                    Number(match[6] || 0)
+                ).getTime();
+            }
+            return new Date(dateStr).getTime();
+        }
+
+        // 2. عداد عمر العلاقة
+        function startRelationshipTimer() {
+            const startTime = parseLocalDateTime(CONFIG.relationshipStart);
+            if (isNaN(startTime)) return;
+
+            function update() {
+                const diff = Math.max(0, Date.now() - startTime);
+                const days = Math.floor(diff / 86400000);
+                const hours = Math.floor((diff % 86400000) / 3600000);
+                const mins = Math.floor((diff % 3600000) / 60000);
+                const secs = Math.floor((diff % 60000) / 1000);
+
+                document.getElementById("rel-days").textContent = days;
+                document.getElementById("rel-hours").textContent = String(hours).padStart(2, '0');
+                document.getElementById("rel-mins").textContent = String(mins).padStart(2, '0');
+                document.getElementById("rel-secs").textContent = String(secs).padStart(2, '0');
+            }
+
+            update();
+            clearInterval(relTimerInterval);
+            relTimerInterval = setInterval(update, 1000);
+        }
+
+        // 3. العداد التنازلي لمنتصف ليلة 2027
+        function startNewYearCountdown() {
+            const targetTime = parseLocalDateTime(CONFIG.newYearTarget);
+            if (isNaN(targetTime)) return;
+
+            function tick() {
+                const distance = targetTime - Date.now();
+                if (distance <= 0) {
+                    clearInterval(newYearTimerInterval);
+                    document.getElementById("countdown-grid").classList.add("hidden");
+                    document.getElementById("new-year-arrived").classList.remove("hidden");
+                    launchFireworks();
+                    return;
+                }
+                document.getElementById("days").textContent = String(Math.floor(distance / 86400000)).padStart(2, '0');
+                document.getElementById("hours").textContent = String(Math.floor((distance % 86400000) / 3600000)).padStart(2, '0');
+                document.getElementById("minutes").textContent = String(Math.floor((distance % 3600000) / 60000)).padStart(2, '0');
+                document.getElementById("seconds").textContent = String(Math.floor((distance % 60000) / 1000)).padStart(2, '0');
+            }
+
+            tick();
+            clearInterval(newYearTimerInterval);
+            newYearTimerInterval = setInterval(tick, 1000);
+        }
+
+        function previewMidnightCelebration() {
+            const grid = document.getElementById("countdown-grid");
+            const arrived = document.getElementById("new-year-arrived");
+            grid.classList.add("hidden");
+            arrived.classList.remove("hidden");
+            launchFireworks();
+            showToast("هابي نيو يير 2027 مقدماً يا قمر! 🎆❤️");
+
+            setTimeout(() => {
+                if (parseLocalDateTime(CONFIG.newYearTarget) > Date.now()) {
+                    arrived.classList.add("hidden");
+                    grid.classList.remove("hidden");
+                }
+            }, 5500);
+        }
+
+        // 4. ألبوم الصور البولارويد + رفع الصور + Lightbox
+        function renderMemories() {
+            const grid = document.getElementById("memories-grid");
+            grid.innerHTML = "";
+
+            allMemories.forEach((mem, index) => {
+                const card = document.createElement("div");
+                card.className = "polaroid-frame cursor-pointer flex flex-col justify-between";
+                card.onclick = () => openLightbox(index);
+
+                const fallbackImg = "https://placehold.co/600x450/1c0c2e/f4c49c?text=Our+Memory+❤️";
+
+                card.innerHTML = `
+                    <div>
+                        <div class="relative w-full h-56 rounded-xl overflow-hidden bg-night mb-3">
+                            <img src="${mem.image}" alt="${mem.title}" onerror="this.src='${fallbackImg}'" class="w-full h-full object-cover transition-transform duration-500 hover:scale-105">
+                            <span class="absolute top-2.5 right-2.5 px-2.5 py-1 rounded-full bg-black/70 text-roseGold text-[11px] font-bold backdrop-blur-sm">
+                                ${mem.date}
+                            </span>
+                        </div>
+                        <h3 class="text-lg font-extrabold text-velvet mb-1 px-1">${mem.title}</h3>
+                        <p class="text-gray-700 text-xs sm:text-sm line-clamp-2 px-1 leading-relaxed">${mem.story}</p>
+                    </div>
+                    <div class="mt-3 pt-2 border-t border-gray-300/70 flex items-center justify-between px-1 text-[11px] text-gray-500 font-semibold">
+                        <span>اضغطي لتكبير الصورة</span>
+                        <i class="fa-solid fa-heart text-blush"></i>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function openLightbox(index) {
+            const mem = allMemories[index];
+            if (!mem) return;
+            document.getElementById("lightbox-img").src = mem.image;
+            document.getElementById("lightbox-date").textContent = mem.date;
+            document.getElementById("lightbox-title").textContent = mem.title;
+            document.getElementById("lightbox-story").textContent = mem.story;
+            document.getElementById("lightbox-modal").classList.remove("hidden");
+        }
+
+        function closeLightbox(event) {
+            if (!event || event.target.id === "lightbox-modal") {
+                document.getElementById("lightbox-modal").classList.add("hidden");
+            }
+        }
+
+        function toggleUploadPanel() {
+            document.getElementById("upload-photo-panel").classList.toggle("hidden");
+        }
+
+        // قراءة الصورة من الموبايل/الكمبيوتر وضغطها قليلاً لتناسب localStorage بسلاسة
+        function handleImageSelect(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const img = new Image();
+                img.onload = function() {
+                    const canvas = document.createElement("canvas");
+                    const maxDim = 900;
+                    let w = img.width, h = img.height;
+                    if (w > maxDim || h > maxDim) {
+                        if (w > h) { h = Math.round((h * maxDim) / w); w = maxDim; }
+                        else { w = Math.round((w * maxDim) / h); h = maxDim; }
+                    }
+                    canvas.width = w;
+                    canvas.height = h;
+                    const ctx = canvas.getContext("2d");
+                    ctx.drawImage(img, 0, 0, w, h);
+                    pendingUploadedImageBase64 = canvas.toDataURL("image/jpeg", 0.8);
+
+                    const preview = document.getElementById("upload-preview");
+                    preview.src = pendingUploadedImageBase64;
+                    preview.classList.remove("hidden");
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function saveUploadedPhoto() {
+            const title = document.getElementById("photo-title").value.trim();
+            const date = document.getElementById("photo-date").value.trim() || "ذكرى جميلة 2027";
+            const story = document.getElementById("photo-story").value.trim() || "أحلى لحظة في حياتي وإنتي معايا ❤️";
+
+            if (!pendingUploadedImageBase64) {
+                showToast("اختاري صورة من الاستوديو الأول يا قمر 📸");
+                return;
+            }
+            if (!title) {
+                showToast("اكتبي عنوان حلو للصورة الأول ❤️");
+                return;
+            }
+
+            const newPhotoObj = {
+                id: "custom_" + Date.now(),
+                image: pendingUploadedImageBase64,
+                title,
+                date,
+                story
+            };
+
+            try {
+                const existingCustom = JSON.parse(localStorage.getItem("ny2027_eg_photos") || "[]");
+                existingCustom.push(newPhotoObj);
+                localStorage.setItem("ny2027_eg_photos", JSON.stringify(existingCustom));
+                customMemoriesCount = existingCustom.length;
+                allMemories.push(newPhotoObj);
+                updateClearPhotosButton();
+
+                // تفريغ الحقول
+                pendingUploadedImageBase64 = "";
+                document.getElementById("upload-preview").classList.add("hidden");
+                document.getElementById("photo-file-input").value = "";
+                document.getElementById("photo-title").value = "";
+                document.getElementById("photo-date").value = "";
+                document.getElementById("photo-story").value = "";
+                toggleUploadPanel();
+                renderMemories();
+                confetti({ particleCount: 35, spread: 60, origin: { y: 0.7 } });
+                showToast("اتضافت الصورة لألبومنا بنجاح! 📸✨");
+            } catch (e) {
+                showToast("مساحة المتصفح مليانة، جربي تمسحي صورة قديمة الأول.");
+            }
+        }
+
+        function updateClearPhotosButton() {
+            const btn = document.getElementById("clear-custom-photos-btn");
+            if (customMemoriesCount > 0) btn.classList.remove("hidden");
+            else btn.classList.add("hidden");
+        }
+
+        function clearCustomPhotos() {
+            localStorage.removeItem("ny2027_eg_photos");
+            customMemoriesCount = 0;
+            allMemories = [...CONFIG.memories];
+            updateClearPhotosButton();
+            renderMemories();
+            showToast("تم مسح الصور المضافة ورجوع الألبوم الأساسي.");
+        }
+
+        // 5. ظرف الرسالة السرية + الآلة الكاتبة
+        let envelopeOpened = false;
+        function openSecretEnvelope() {
+            const box = document.getElementById("envelope-box");
+            const paper = document.getElementById("letter-paper");
+            box.classList.add("envelope-open");
+
+            if (!envelopeOpened) {
+                envelopeOpened = true;
+                setTimeout(() => {
+                    paper.classList.remove("hidden");
+                    paper.scrollIntoView({ behavior: "smooth", block: "nearest" });
+                    startTypewriter(CONFIG.secretLetter);
+                    if (!isMusicPlaying) toggleAmbientMusic(true);
+                }, 500);
+            }
+        }
+
+        function startTypewriter(text) {
+            const target = document.getElementById("typewriter-text");
+            target.textContent = "";
+            clearTimeout(typewriterTimeout);
+            let i = 0;
+            function type() {
+                if (i < text.length) {
+                    target.textContent += text.charAt(i);
+                    i++;
+                    typewriterTimeout = setTimeout(type, 36);
+                }
+            }
+            type();
+        }
+
+        function replayTypewriter() {
+            startTypewriter(CONFIG.secretLetter);
+        }
+
+        // 6. تشغيل/إيقاف أغنية الويب (MP3) بدون إشعار مزعج
+        function toggleAmbientMusic(forcePlay = false) {
+            const audio = document.getElementById("bg-music");
+            const icon = document.getElementById("music-icon");
+
+            if (!CONFIG.songUrl || CONFIG.songUrl.trim() === "") {
+                return;
+            }
+
+            if (audio.src !== CONFIG.songUrl) {
+                audio.src = CONFIG.songUrl;
+            }
+
+            if (isMusicPlaying && !forcePlay) {
+                audio.pause();
+                isMusicPlaying = false;
+                icon.className = "fa-solid fa-volume-xmark text-blush";
+                return;
+            }
+
+            audio.volume = 0.65;
+            audio.play().then(() => {
+                isMusicPlaying = true;
+                icon.className = "fa-solid fa-music text-roseGold animate-pulse";
+            }).catch(() => {
+                // تم إخفاء الإشعار
+            });
+        }
+
+        // 7. برطمان أسباب حبي ليكي
+        function drawLoveReason() {
+            const total = CONFIG.loveReasons.length;
+            if (seenReasons.size >= total) seenReasons.clear();
+
+            let available = [];
+            for (let i = 0; i < total; i++) {
+                if (!seenReasons.has(i)) available.push(i);
+            }
+
+            const chosenIndex = available[Math.floor(Math.random() * available.length)];
+            seenReasons.add(chosenIndex);
+
+            document.getElementById("reasons-counter").textContent = seenReasons.size;
+            const textEl = document.getElementById("reason-text");
+            const boxEl = document.getElementById("reason-display-box");
+
+            boxEl.style.transform = "scale(0.96)";
+            setTimeout(() => {
+                textEl.textContent = `"${CONFIG.loveReasons[chosenIndex]}"`;
+                boxEl.style.transform = "scale(1)";
+            }, 150);
+
+            confetti({ particleCount: 20, spread: 45, origin: { y: 0.75 }, colors: ['#ff477e', '#f4c49c'] });
+        }
+
+        // 8. لعبة "مين فينا؟ / اختبارنا الصغير"
+        function renderQuizQuestion() {
+            const q = CONFIG.quizQuestions[currentQuizIndex];
+            if (!q) return;
+
+            document.getElementById("quiz-progress").textContent = `سؤال ${currentQuizIndex + 1} من ${CONFIG.quizQuestions.length}`;
+            document.getElementById("quiz-question").textContent = q.question;
+            document.getElementById("quiz-feedback").classList.add("hidden");
+            document.getElementById("quiz-next-btn").classList.add("hidden");
+
+            const optionsDiv = document.getElementById("quiz-options");
+            optionsDiv.innerHTML = "";
+
+            q.options.forEach((opt) => {
+                const btn = document.createElement("button");
+                btn.className = "w-full text-right px-4 py-3.5 rounded-xl bg-white/5 hover:bg-blush/20 border border-white/15 hover:border-blush/50 text-sm sm:text-base text-gray-100 transition cursor-pointer";
+                btn.textContent = opt.text;
+                btn.onclick = () => selectQuizAnswer(opt.reply, btn);
+                optionsDiv.appendChild(btn);
+            });
+        }
+
+        function selectQuizAnswer(replyText, clickedBtn) {
+            const allBtns = document.getElementById("quiz-options").querySelectorAll("button");
+            allBtns.forEach(b => {
+                b.classList.remove("bg-blush/30", "border-blush");
+            });
+            clickedBtn.classList.add("bg-blush/30", "border-blush");
+
+            const feedback = document.getElementById("quiz-feedback");
+            feedback.textContent = replyText;
+            feedback.classList.remove("hidden");
+
+            const nextBtn = document.getElementById("quiz-next-btn");
+            nextBtn.classList.remove("hidden");
+            nextBtn.innerHTML = currentQuizIndex < CONFIG.quizQuestions.length - 1
+                ? 'السؤال اللي بعده <i class="fa-solid fa-arrow-left mr-1"></i>'
+                : 'شوفي النتيجة النهائية 🏆';
+        }
+
+        function nextQuizQuestion() {
+            if (currentQuizIndex < CONFIG.quizQuestions.length - 1) {
+                currentQuizIndex++;
+                renderQuizQuestion();
+            } else {
+                document.getElementById("quiz-container").classList.add("hidden");
+                document.getElementById("quiz-result").classList.remove("hidden");
+                launchFireworks();
+            }
+        }
+
+        function restartQuiz() {
+            currentQuizIndex = 0;
+            document.getElementById("quiz-result").classList.add("hidden");
+            document.getElementById("quiz-container").classList.remove("hidden");
+            renderQuizQuestion();
+        }
+
+        // 9. كبسولة أمنيات 2027
+        function renderWishes() {
+            const list = document.getElementById("wishes-list");
+            list.innerHTML = "";
+            savedWishes.forEach((wish) => {
+                const item = document.createElement("div");
+                item.className = "flex items-center justify-between gap-3 p-4 rounded-2xl bg-night/75 border border-roseGold/25";
+                item.innerHTML = `
+                    <div class="flex items-center gap-3">
+                        <i class="fa-solid fa-star text-roseGold text-sm"></i>
+                        <span class="text-sm sm:text-base text-gray-100 font-amiri">${wish}</span>
+                    </div>
+                    <span class="text-[11px] text-blush bg-blush/15 px-2.5 py-1 rounded-full whitespace-nowrap">2027 🔒</span>
+                `;
+                list.appendChild(item);
+            });
+        }
+
+        function addWishToCapsule() {
+            const input = document.getElementById("wish-input");
+            const val = input.value.trim();
+            if (!val) {
+                showToast("اكتبي أمنيتك الحلوة الأول يا قمر ✨");
+                return;
+            }
+            savedWishes.unshift(val);
+            try {
+                localStorage.setItem("ny2027_eg_wishes", JSON.stringify(savedWishes));
+            } catch (e) {}
+            input.value = "";
+            renderWishes();
+            confetti({ particleCount: 30, spread: 55, origin: { y: 0.7 } });
+            showToast("قفلنا الكبسولة على أمنيتك وإن شاء الله تتحقق في 2027 🌠");
+        }
+
+        // 10. تفاعل السؤال الكبير (زر "لأ" الهارب)
+        let noClickCount = 0;
+        const noMessages = [
+            "متأكدة؟ فكري تاني كده 🥺",
+            "زرار 'لأ' بايظ النهاردة 😉",
+            "جربي تدوسي على الزرار اللي جنبه ❤️",
+            "مفيش مفر، إحنا لبعض في 2027! ✨",
+            "خلاص دوسي أكيد بقى يا ست البنات 🥰"
+        ];
+
+        function handleNoClick() {
+            const yesBtn = document.getElementById("yes-btn");
+            const noBtn = document.getElementById("no-btn");
+            
+            noClickCount++;
+            const currentScale = 1 + (noClickCount * 0.2);
+            yesBtn.style.transform = `scale(${Math.min(currentScale, 2.2)})`;
+            
+            noBtn.textContent = noMessages[Math.min(noClickCount - 1, noMessages.length - 1)];
+            const randomX = (Math.random() - 0.5) * 55;
+            const randomY = (Math.random() - 0.5) * 24;
+            noBtn.style.transform = `translate(${randomX}px, ${randomY}px) scale(${Math.max(1 - noClickCount * 0.12, 0.6)})`;
+        }
+
+        function acceptProposal() {
+            document.getElementById("proposal-buttons").classList.add("hidden");
+            document.getElementById("proposal-sub").classList.add("hidden");
+            document.getElementById("accepted-message").classList.remove("hidden");
+            
+            launchFireworks();
+            setTimeout(launchFireworks, 800);
+            setTimeout(launchFireworks, 1600);
+        }
+
+        // 11. الألعاب النارية (Canvas Confetti)
+        function launchFireworks() {
+            const duration = 3 * 1000;
+            const animationEnd = Date.now() + duration;
+            const defaults = { startVelocity: 30, spread: 360, ticks: 60, zIndex: 100 };
+
+            function randomInRange(min, max) { return Math.random() * (max - min) + min; }
+
+            const interval = setInterval(function() {
+                const timeLeft = animationEnd - Date.now();
+                if (timeLeft <= 0) return clearInterval(interval);
+
+                const particleCount = 45 * (timeLeft / duration);
+                confetti(Object.assign({}, defaults, { 
+                    particleCount, 
+                    origin: { x: randomInRange(0.1, 0.35), y: Math.random() - 0.2 },
+                    colors: ['#f4c49c', '#ff477e', '#f5d061', '#ffffff']
+                }));
+                confetti(Object.assign({}, defaults, { 
+                    particleCount, 
+                    origin: { x: randomInRange(0.65, 0.9), y: Math.random() - 0.2 },
+                    colors: ['#f4c49c', '#ff477e', '#f5d061', '#ffffff']
+                }));
+            }, 250);
+        }
+
+        // 12. خلفية النجوم المتلألئة
+        function initStarfield() {
+            const canvas = document.getElementById("starfield");
+            const ctx = canvas.getContext("2d");
+            let width, height, stars = [];
+
+            function resize() {
+                width = canvas.width = window.innerWidth;
+                height = canvas.height = window.innerHeight;
+                stars = [];
+                const count = Math.floor((width * height) / 8500);
+                for (let i = 0; i < count; i++) {
+                    stars.push({
+                        x: Math.random() * width,
+                        y: Math.random() * height,
+                        radius: Math.random() * 1.6 + 0.3,
+                        alpha: Math.random(),
+                        speed: Math.random() * 0.015 + 0.005,
+                        color: Math.random() > 0.78 ? '#f4c49c' : (Math.random() > 0.85 ? '#ff477e' : '#ffffff')
+                    });
+                }
+            }
+
+            function animate() {
+                ctx.clearRect(0, 0, width, height);
+                stars.forEach(star => {
+                    star.alpha += star.speed;
+                    if (star.alpha > 1 || star.alpha < 0.1) star.speed = -star.speed;
+                    ctx.beginPath();
+                    ctx.arc(star.x, star.y, star.radius, 0, Math.PI * 2);
+                    ctx.fillStyle = star.color;
+                    ctx.globalAlpha = Math.max(0, Math.min(1, star.alpha));
+                    ctx.fill();
+                });
+                requestAnimationFrame(animate);
+            }
+
+            window.addEventListener("resize", resize);
+            resize();
+            animate();
+        }
+    </script>
+</body>
+</html>
